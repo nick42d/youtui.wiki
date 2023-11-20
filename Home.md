@@ -1,3 +1,3 @@
 Welcome to the youtui wiki!
 
-Testing git push.
+The wiki will contain function information such as configuration, and technical information such as architecture.
