@@ -10,14 +10,22 @@ Where possible, the app will use use an asynchronous mode of operation (such as 
 ## Youtui Architecture Diagram
 ```mermaid
 graph TD;
-Main
+M[youtui::main]
+Config
+M-->Config-->CLI
+Config-->TUI
+CLI-->Error
+TUI-->Error
 Error
 CLI
+subgraph TUI
+AppEvent
 subgraph App
 TaskManager
 Server
 UI
 StateManager
 View
+end
 end
 ```
