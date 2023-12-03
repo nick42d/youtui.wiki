@@ -8,6 +8,7 @@ Where possible, the app will use use an asynchronous mode of operation (such as 
 1. Avoid cloning: Where possible, the app will avoid cloning as a method to beat the borrow checker. Instead, we will try to safely borrow.
 1. Encode state into the type system: Where possible use the type system to represent actions that are not possible in the current state.
 ## Youtui Architecture Diagram
+WIP
 ```mermaid
 graph TD;
 M[youtui::main]
@@ -19,13 +20,12 @@ TUI-->Error
 Error
 CLI
 subgraph TUI
-AppEvent
 subgraph App
-TaskManager
-Server
-UI
-StateManager
-View
+EventHandler-->TaskManager-->Server
+EventHandler-->UI
+TaskManager-->UI-->View
+UI-->CallbackQueue-->TaskManager
+CallbackQueue-->UI
 end
 end
 ```
