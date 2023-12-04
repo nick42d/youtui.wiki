@@ -21,11 +21,23 @@ Error
 CLI
 subgraph TUI
 subgraph App
-EventHandler-->TaskManager-->Server
-EventHandler-->UI
-TaskManager-->UI-->View
-UI-->CallbackQueue-->TaskManager
-CallbackQueue-->UI
+EventHandler
+TaskManager<-->Server
+EventHandler
+UI
+CallbackQueue
+subgraph "App::run()"
+direction TB
+H["handle_next_event()"]-->C["process_callbacks()"]-->S["synchronize_state()"]-->D["draw"]
+D-->H
+end
+EventHandler-->H
+H-->UI
+CallbackQueue-->C
+C-->UI
+C-->TaskManager
+TaskManager-->S
+S-->UI
 end
 end
 ```
