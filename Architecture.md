@@ -10,10 +10,8 @@ Where possible, the app will use use an asynchronous mode of operation (such as 
 ## Youtui Architecture Diagram
 WIP
 ```mermaid
-graph TD;
-M[youtui::main]
-Config
-M-->Config-->CLI
+flowchart TD
+M("youtui::main()")-->Clap-->Config-->CLI
 Config-->TUI
 CLI-->Error
 TUI-->Error
@@ -21,23 +19,28 @@ Error
 CLI
 subgraph TUI
 subgraph App
+subgraph "App::run()"
+direction TB
+H("handle_next_event()")==>C("process_callbacks()")
+C-.->TaskManager
+C==>S("synchronize_state()")==>D("draw")
+D==>H
+end
 EventHandler
-TaskManager<-->Server
+TaskManager
 EventHandler
 UI
 CallbackQueue
-subgraph "App::run()"
-direction TB
-H["handle_next_event()"]-->C["process_callbacks()"]-->S["synchronize_state()"]-->D["draw"]
-D-->H
+
+EventHandler-.->H
+H-.->UI
+CallbackQueue-.->C
+C-.->UI
+TaskManager<-.->Server
+TaskManager-.->S
+S-.->UI
+UI-.->D
 end
-EventHandler-->H
-H-->UI
-CallbackQueue-->C
-C-->UI
-C-->TaskManager
-TaskManager-->S
-S-->UI
-end
+Server
 end
 ```
