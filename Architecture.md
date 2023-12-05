@@ -19,7 +19,7 @@ Error
 CLI
 subgraph TUI
 subgraph App
-subgraph "App::run()"
+subgraph "App.run()"
 direction TB
 H("handle_next_event()")==>C("process_callbacks()")
 C-.->TaskManager
