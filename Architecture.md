@@ -44,3 +44,10 @@ end
 Server
 end
 ```
+## Proposed file structure
+1. Module documentation
+1. Traits
+1. Structs
+   1. Major struct implementations
+1. Implementations (Grouped by trait)
+1. Functions
