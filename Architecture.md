@@ -7,6 +7,7 @@ The app will avoid shared mutable state primitives such as Mutex and RefCell and
 Where possible, the app will use use an asynchronous mode of operation (such as futures::join! and tokio::select) over parallel equivalents such as tokio::spawn and thread::spawn.
 1. Avoid cloning: Where possible, the app will avoid cloning as a method to beat the borrow checker. Instead, we will try to safely borrow.
 1. Encode state into the type system: Where possible use the type system to represent actions that are not possible in the current state.
+1. Avoid dynamic dispatch: Where possible, static dispatch will be used over dynamic dispatch
 ## Youtui Architecture Diagram
 WIP
 ```mermaid
